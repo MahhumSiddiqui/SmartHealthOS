@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Round Robin | SmartHealthOS</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<section class="page-shell">
+  <aside class="sidebar"><h2>Round Robin</h2><div class="menu"></div></aside>
+  <main class="main-content">
+    <div class="topbar">
+      <h1 class="page-title">Round Robin Review</h1>
+      <div><button class="secondary" id="theme-toggle">Toggle Theme</button></div>
+    </div>
+    <div class="panel">
+      <form id="algorithm-form" class="form-grid wide">
+        <div><label for="rr-input">Process List</label><textarea id="rr-input" placeholder="CLM1001,4\nCLM1002,3\nCLM1003,5" required></textarea></div>
+        <div><label for="rr-quantum">Time Quantum</label><input id="rr-quantum" type="number" min="1" value="2" required></div>
+        <div><button class="primary" type="submit">Run Round Robin</button></div>
+      </form>
+    </div>
+    <div id="algorithm-result" class="panel"></div>
+  </main>
+</section>
+<script type="module">
+import { initSidebar } from '../js/nav.js';
+initSidebar('roundrobin.html');
+</script>
+<script type="module" src="../js/roundrobin.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFO Page Replacement | SmartHealthOS</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<section class="page-shell">
+  <aside class="sidebar"><h2>FIFO Page Replacement</h2><div class="menu"></div></aside>
+  <main class="main-content">
+    <div class="topbar">
+      <h1 class="page-title">FIFO Page Replacement</h1>
+      <div><button class="secondary" id="theme-toggle">Toggle Theme</button></div>
+    </div>
+    <div class="panel">
+      <form id="fifo-form" class="form-grid wide">
+        <div><label for="fifo-pages">Page Reference String</label><input id="fifo-pages" placeholder="7,0,1,2,0,3,0,4,2,3,0,3" required></div>
+        <div><label for="fifo-frames">Number of Frames</label><input id="fifo-frames" type="number" min="1" value="3" required></div>
+        <div><button class="primary" type="submit">Run FIFO</button></div>
+      </form>
+    </div>
+    <div id="algorithm-result" class="panel"></div>
+  </main>
+</section>
+<script type="module">
+import { initSidebar } from '../js/nav.js';
+initSidebar('fifo.html');
+</script>
+<script type="module" src="../js/fifo.js"></script>
+</body>
+</html>

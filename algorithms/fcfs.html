@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FCFS Scheduling | SmartHealthOS</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<section class="page-shell">
+  <aside class="sidebar"><h2>FCFS Scheduling</h2><div class="menu"></div></aside>
+  <main class="main-content">
+    <div class="topbar">
+      <h1 class="page-title">First-Come First-Serve</h1>
+      <div><button class="secondary" id="theme-toggle">Toggle Theme</button></div>
+    </div>
+    <div class="panel">
+      <form id="algorithm-form" class="form-grid wide">
+        <div><label for="fcfs-input">Process List</label><textarea id="fcfs-input" placeholder="CLM1001,08:00,4\nCLM1002,08:10,3" required></textarea></div>
+        <div><button class="primary" type="submit">Calculate Schedule</button></div>
+      </form>
+    </div>
+    <div id="algorithm-result" class="panel"></div>
+  </main>
+</section>
+<script type="module">
+import { initSidebar } from '../js/nav.js';
+initSidebar('fcfs.html');
+</script>
+<script type="module" src="../js/fcfs.js"></script>
+</body>
+</html>

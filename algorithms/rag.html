@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resource Allocation Graph | SmartHealthOS</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<section class="page-shell">
+  <aside class="sidebar"><h2>Resource Allocation</h2><div class="menu"></div></aside>
+  <main class="main-content">
+    <div class="topbar">
+      <h1 class="page-title">Deadlock Detection</h1>
+      <div><button class="secondary" id="theme-toggle">Toggle Theme</button></div>
+    </div>
+    <div class="panel">
+      <form id="rag-form" class="form-grid wide">
+        <div><label for="processes">Processes</label><input id="processes" placeholder="P1,P2,P3" required></div>
+        <div><label for="resources">Resources</label><input id="resources" placeholder="R1,R2" required></div>
+        <div style="grid-column: span 2;"><label for="edges">Edges</label><textarea id="edges" placeholder="P1->R1\nR1->P2\nP2->R2" required></textarea></div>
+        <div><button class="primary" type="submit">Analyze Graph</button></div>
+      </form>
+    </div>
+    <div id="algorithm-result" class="panel"></div>
+  </main>
+</section>
+<script type="module">
+import { initSidebar } from '../js/nav.js';
+initSidebar('rag.html');
+</script>
+<script type="module" src="../js/rag.js"></script>
+</body>
+</html>

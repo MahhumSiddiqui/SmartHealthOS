@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit Claim | SmartHealthOS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section class="page-shell">
+  <aside class="sidebar"><h2>Claim Submission</h2><div class="menu"></div></aside>
+  <main class="main-content">
+    <div class="topbar">
+      <h1 class="page-title">Submit New Insurance Claim</h1>
+      <div><button class="secondary" id="logout-btn">Logout</button><button class="secondary" id="theme-toggle">Toggle Theme</button></div>
+    </div>
+    <div class="panel">
+      <form id="submit-form" class="form-grid wide">
+        <div><label for="new-claim-id">Claim ID</label><input id="new-claim-id"></div>
+        <div><label for="new-patient-name">Patient Name</label><input id="new-patient-name" required></div>
+        <div><label for="new-policy-number">Policy Number</label><input id="new-policy-number" required></div>
+        <div><label for="new-hospital-name">Hospital Name</label><input id="new-hospital-name" required></div>
+        <div><label for="new-claim-amount">Claim Amount</label><input id="new-claim-amount" type="number" min="0" required></div>
+        <div style="grid-column: span 2;"><label for="new-treatment-details">Treatment Details</label><textarea id="new-treatment-details" required></textarea></div>
+        <div><label for="new-submission-date">Submission Date</label><input id="new-submission-date" type="date"></div>
+        <div><button class="primary" type="submit">Submit</button></div>
+      </form>
+    </div>
+    <div id="submit-result"></div>
+  </main>
+</section>
+<script type="module">
+import { initStorage, updateThemeUI, logout } from './js/app.js';
+import { initSubmitClaimPage } from './js/claims.js';
+import { initSidebar } from './js/nav.js';
+initStorage();
+updateThemeUI();
+initSidebar('submit-claim.html');
+initSubmitClaimPage();
+const logoutBtn = document.getElementById('logout-btn');
+if (logoutBtn) logoutBtn.addEventListener('click', logout);
+const toggle = document.getElementById('theme-toggle');
+if (toggle) toggle.addEventListener('click', () => { const current = localStorage.getItem('smartHealth_theme') || 'light'; localStorage.setItem('smartHealth_theme', current === 'light' ? 'dark' : 'light'); updateThemeUI(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priority Scheduling | SmartHealthOS</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<section class="page-shell">
+  <aside class="sidebar"><h2>Priority Scheduling</h2><div class="menu"></div></aside>
+  <main class="main-content">
+    <div class="topbar">
+      <h1 class="page-title">Priority-based Review</h1>
+      <div><button class="secondary" id="theme-toggle">Toggle Theme</button></div>
+    </div>
+    <div class="panel">
+      <form id="algorithm-form" class="form-grid wide">
+        <div><label for="priority-input">Process List</label><textarea id="priority-input" placeholder="CLM1001,2,4\nCLM1002,1,6" required></textarea></div>
+        <div><button class="primary" type="submit">Run Priority</button></div>
+      </form>
+    </div>
+    <div id="algorithm-result" class="panel"></div>
+  </main>
+</section>
+<script type="module">
+import { initSidebar } from '../js/nav.js';
+initSidebar('priority.html');
+</script>
+<script type="module" src="../js/priority.js"></script>
+</body>
+</html>

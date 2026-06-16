@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Dashboard | SmartHealthOS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section class="page-shell">
+  <aside class="sidebar"><h2>Hospital Portal</h2><div class="menu"></div></aside>
+  <main class="main-content">
+    <div class="topbar">
+      <h1 class="page-title">Hospital Claims</h1>
+      <div>
+        <button class="secondary" id="logout-btn">Logout</button>
+        <button class="secondary" id="theme-toggle">Toggle Theme</button>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="panel" style="flex:1; min-width:260px;">
+        <h3>Submit a new claim</h3>
+        <p class="small-text">Use the dedicated claim submission page for professional entry.</p>
+        <a class="primary" href="submit-claim.html">Go to Submission</a>
+      </div>
+      <div class="panel notification-grid"></div>
+    </div>
+    <div class="panel">
+      <div class="top-actions">
+        <div style="flex:1;"><h3>My Submitted Claims</h3></div>
+        <input id="claims-search" class="search-input" placeholder="Search claim ID" />
+      </div>
+      <div class="table-wrap">
+        <table id="claims-table">
+          <thead><tr><th>ID</th><th>Patient</th><th>Policy</th><th>Hospital</th><th>Amount</th><th>Status</th><th>Risk</th><th>Score</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Claim Management</h3>
+      <form id="claim-form" class="form-grid wide">
+        <input type="hidden" id="claim-id">
+        <div><label for="patient-name">Patient Name</label><input id="patient-name" required></div>
+        <div><label for="policy-number">Policy Number</label><input id="policy-number" required></div>
+        <div><label for="hospital-name">Hospital Name</label><input id="hospital-name" required></div>
+        <div><label for="claim-amount">Claim Amount</label><input id="claim-amount" type="number" min="0" required></div>
+        <div style="grid-column: span 2;"><label for="treatment-details">Treatment Details</label><textarea id="treatment-details" required></textarea></div>
+        <div><label for="submission-date">Submission Date</label><input id="submission-date" type="date"></div>
+        <div><button id="form-submit" class="primary" type="submit">Submit Claim</button></div>
+      </form>
+    </div>
+  </main>
+</section>
+<script type="module">
+import { initStorage, updateThemeUI, logout } from './js/app.js';
+import { initHospitalPage } from './js/claims.js';
+import { initSidebar } from './js/nav.js';
+initStorage();
+updateThemeUI();
+initSidebar('hospital.html');
+initHospitalPage();
+const logoutBtn = document.getElementById('logout-btn');
+if (logoutBtn) logoutBtn.addEventListener('click', logout);
+const toggle = document.getElementById('theme-toggle');
+if (toggle) toggle.addEventListener('click', () => { const current = localStorage.getItem('smartHealth_theme') || 'light'; localStorage.setItem('smartHealth_theme', current === 'light' ? 'dark' : 'light'); updateThemeUI(); });
+</script>
+</body>
+</html>

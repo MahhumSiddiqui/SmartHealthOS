@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Policyholder | SmartHealthOS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section class="page-shell">
+  <aside class="sidebar"><h2>Policyholder Dashboard</h2><div class="menu"></div></aside>
+  <main class="main-content">
+    <div class="topbar">
+      <h1 class="page-title">Track Your Claims</h1>
+      <div>
+        <button class="secondary" id="logout-btn">Logout</button>
+        <button class="secondary" id="theme-toggle">Toggle Theme</button>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>Search Claim by ID</h3>
+      <form id="track-form" class="form-grid wide">
+        <div><label for="track-id">Claim ID</label><input id="track-id" required></div>
+        <div><button class="primary" type="submit">Search Claim</button></div>
+      </form>
+    </div>
+    <div id="track-result"></div>
+    <div class="panel">
+      <h3>All Your Recent Claims</h3>
+      <input id="policy-search" class="search-input" placeholder="Filter by claim ID" />
+      <div class="table-wrap" style="margin-top:16px;">
+        <table id="policyholder-table"><thead><tr><th>ID</th><th>Patient</th><th>Policy</th><th>Hospital</th><th>Amount</th><th>Status</th><th>Risk</th><th>Score</th><th>Date</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </main>
+</section>
+<script type="module">
+import { initStorage, updateThemeUI, logout } from './js/app.js';
+import { initPolicyholderPage } from './js/claims.js';
+import { initSidebar } from './js/nav.js';
+initStorage();
+updateThemeUI();
+initSidebar('policyholder.html');
+initPolicyholderPage();
+const logoutBtn = document.getElementById('logout-btn');
+if (logoutBtn) logoutBtn.addEventListener('click', logout);
+const toggle = document.getElementById('theme-toggle');
+if (toggle) toggle.addEventListener('click', () => { const current = localStorage.getItem('smartHealth_theme') || 'light'; localStorage.setItem('smartHealth_theme', current === 'light' ? 'dark' : 'light'); updateThemeUI(); });
+</script>
+</body>
+</html>

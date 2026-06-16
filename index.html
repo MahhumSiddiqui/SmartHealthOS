@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartHealthOS | Insurance Claim Intelligence</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section class="page-shell">
+  <aside class="sidebar">
+    <h2>SmartHealthOS</h2>
+    <p>Healthcare claim processing meets OS analytics.</p>
+    <div class="menu">
+      <a href="login.html">Login</a>
+      <a href="hospital.html">Hospital Dashboard</a>
+      <a href="policyholder.html">Policyholder Area</a>
+      <a href="officer.html">Officer Review</a>
+      <a href="admin.html">Admin Control</a>
+      <a href="algorithms/fcfs.html">Algorithms</a>
+    </div>
+  </aside>
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <h1 class="page-title">Smart Health Insurance Claim Processing</h1>
+        <p>Unified claims lifecycle, fraud detection, and OS algorithm integration for healthcare operations.</p>
+      </div>
+      <button id="theme-toggle" class="secondary">Toggle Theme</button>
+    </div>
+    <div class="cards-grid">
+      <div class="card"><h3>Hospital Claim Submission</h3><p>Submit, review and manage claims securely.</p></div>
+      <div class="card"><h3>Policyholder Tracking</h3><p>Check claim status, fraud score and approval history.</p></div>
+      <div class="card"><h3>Officer Review</h3><p>Approve, reject, and assign claim priority.</p></div>
+      <div class="card"><h3>OS Algorithm Labs</h3><p>FCFS, Priority, Round Robin, Banker's and more.</p></div>
+    </div>
+    <div class="panel" style="margin-top:24px;">
+      <h2>Deployable Static Site</h2>
+      <p>This platform uses only HTML, CSS, vanilla JavaScript, and browser Local Storage. It is ready to deploy on Render static site hosting.</p>
+    </div>
+  </main>
+</section>
+<script type="module">
+import { initStorage, updateThemeUI } from './js/app.js';
+initStorage();
+updateThemeUI();
+const toggle = document.getElementById('theme-toggle');
+if (toggle) toggle.addEventListener('click', () => {
+  const current = localStorage.getItem('smartHealth_theme') || 'light';
+  localStorage.setItem('smartHealth_theme', current === 'light' ? 'dark' : 'light');
+  updateThemeUI();
+});
+</script>
+</body>
+</html>

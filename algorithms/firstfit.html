@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Fit Memory Allocation | SmartHealthOS</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<section class="page-shell">
+  <aside class="sidebar"><h2>First Fit</h2><div class="menu"></div></aside>
+  <main class="main-content">
+    <div class="topbar">
+      <h1 class="page-title">First Fit Memory Allocation</h1>
+      <div><button class="secondary" id="theme-toggle">Toggle Theme</button></div>
+    </div>
+    <div class="panel">
+      <form id="firstfit-form" class="form-grid wide">
+        <div><label for="firstfit-blocks">Memory Blocks</label><input id="firstfit-blocks" placeholder="100,200,50,300" required></div>
+        <div><label for="firstfit-processes">Process Sizes</label><input id="firstfit-processes" placeholder="70,120,50,200" required></div>
+        <div><button class="primary" type="submit">Run First Fit</button></div>
+      </form>
+    </div>
+    <div id="algorithm-result" class="panel"></div>
+  </main>
+</section>
+<script type="module">
+import { initSidebar } from '../js/nav.js';
+initSidebar('firstfit.html');
+</script>
+<script type="module" src="../js/firstfit.js"></script>
+</body>
+</html>

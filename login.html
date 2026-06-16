@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | SmartHealthOS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section class="page-shell">
+  <aside class="sidebar">
+    <h2>SmartHealthOS Login</h2>
+    <p>Access the portal with your assigned role.</p>
+    <div class="menu">
+      <a href="index.html">Home</a>
+      <a href="hospital.html">Hospital Dashboard</a>
+      <a href="policyholder.html">Policyholder</a>
+      <a href="officer.html">Officer</a>
+      <a href="admin.html">Admin</a>
+    </div>
+  </aside>
+  <main class="main-content">
+    <div class="panel" style="max-width:520px; margin:auto;">
+      <h1 class="page-title">Sign In to SmartHealthOS</h1>
+      <form id="login-form">
+        <div class="form-grid wide">
+          <div>
+            <label for="username">Username</label>
+            <input type="text" id="username" required>
+          </div>
+          <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" required>
+          </div>
+          <div>
+            <label for="role">Role</label>
+            <select id="role" required>
+              <option value="hospital">Hospital User</option>
+              <option value="policyholder">Policyholder</option>
+              <option value="officer">Insurance Officer</option>
+              <option value="admin">Administrator</option>
+            </select>
+          </div>
+          <div>
+            <button class="primary" type="submit">Login</button>
+          </div>
+        </div>
+      </form>
+      <div id="login-feedback" class="small-text" style="margin-top:14px;color:#d44;">Use credentials: admin1/adminpass, officer1/officerpass, hospital1/hospitalpass, policyholder1/policypass</div>
+    </div>
+  </main>
+</section>
+<script type="module" src="js/login.js"></script>
+</body>
+</html>

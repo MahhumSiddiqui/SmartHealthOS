@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Officer Portal | SmartHealthOS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section class="page-shell">
+  <aside class="sidebar"><h2>Officer Review</h2><div class="menu"></div></aside>
+  <main class="main-content">
+    <div class="topbar">
+      <h1 class="page-title">Claims Review Center</h1>
+      <div>
+        <button class="secondary" id="logout-btn">Logout</button>
+        <button class="secondary" id="theme-toggle">Toggle Theme</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="top-actions">
+        <h3>Review Claims</h3>
+        <input id="review-search" class="search-input" placeholder="Search by ID or patient" />
+      </div>
+      <div class="table-wrap">
+        <table id="officer-table"><thead><tr><th>ID</th><th>Patient</th><th>Hospital</th><th>Amount</th><th>Priority</th><th>Risk</th><th>Fraud Score</th><th>Status</th><th>Actions</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </main>
+</section>
+<script type="module">
+import { initStorage, updateThemeUI, logout } from './js/app.js';
+import { initOfficerPage } from './js/claims.js';
+import { initSidebar } from './js/nav.js';
+initStorage();
+updateThemeUI();
+initSidebar('officer.html');
+initOfficerPage();
+const logoutBtn = document.getElementById('logout-btn');
+if (logoutBtn) logoutBtn.addEventListener('click', logout);
+const toggle = document.getElementById('theme-toggle');
+if (toggle) toggle.addEventListener('click', () => { const current = localStorage.getItem('smartHealth_theme') || 'light'; localStorage.setItem('smartHealth_theme', current === 'light' ? 'dark' : 'light'); updateThemeUI(); });
+</script>
+</body>
+</html>
